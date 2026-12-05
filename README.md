@@ -45,4 +45,4 @@ In a real system each participant keeps their own private key. The `data/` folde
 Proof of work is used so the mining step can be shown in the demo. A real deployment would use a permissioned consensus such as proof of authority or PBFT.
 
 ## Team
-Rida Fatima: add your teammates and roles here.
+Rida Fatima: solo project, all roles (design, backend, web UI, tests, documentation).
