@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid">
+<div class="stat"><b>{{ bc.chain|length }}</b><span>Blocks in chain</span></div>
+<div class="stat"><b>{{ vehicles|length }}</b><span>Vehicles tracked</span></div>
+<div class="stat"><b>{{ bc.pending|length }}</b><span>Pending records</span></div>
+<div class="stat"><b>{% if ok %}<span class="badge ok">VALID</span>{% else %}<span class="badge bad">TAMPERED</span>{% endif %}</b><span>Chain integrity</span></div>
+</div>
+<div class="card"><h2>Actions</h2>
+<form class="inline" method="post" action="{{ url_for('mine') }}"><button>Mine pending records into a block</button></form>
+<form class="inline" method="post" action="{{ url_for('demo') }}"><button class="grey">Load demo data</button></form>
+<form class="inline" method="post" action="{{ url_for('reset') }}"><button class="warn">Reset chain</button></form>
+<p class="muted">Proof of work difficulty: hash must start with {{ bc.difficulty }} zeros.</p></div>
+{% if not ok %}<div class="card"><h2>Integrity problems</h2>{% for p in problems %}<div class="flash error">{{ p }}</div>{% endfor %}</div>{% endif %}
+<div class="card"><h2>Registered participants</h2>
+<table><tr><th>Name</th><th>Role</th><th>Public key</th></tr>
+{% for pub, p in bc.participants.items() %}<tr><td>{{ p.name }}</td><td><span class="tag">{{ p.role }}</span></td><td class="mono">{{ pub[:32] }}...</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Latest blocks</h2>
+<table><tr><th>#</th><th>Time</th><th>Records</th><th>Hash</th></tr>
+{% for b in recent %}<tr><td>{{ b.index }}</td><td>{{ b.timestamp }}</td><td>{{ b.records|length }}</td><td class="mono">{{ b.hash[:40] }}...</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CarChain: Used Car History Ledger</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><h1>CarChain</h1>
+<nav><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('add_record') }}">Add Record</a>
+<a href="{{ url_for('vehicle') }}">Vehicle History</a><a href="{{ url_for('explorer') }}">Blockchain Explorer</a></nav></header>
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main></body></html>

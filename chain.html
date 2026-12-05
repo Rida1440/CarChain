@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Blockchain explorer
+{% if ok %}<span class="badge ok">VALID</span>{% else %}<span class="badge bad">TAMPERED</span>{% endif %}</h2>
+<form class="inline" method="post" action="{{ url_for('validate') }}"><button>Validate chain</button></form>
+<form class="inline" method="post" action="{{ url_for('tamper') }}"><button class="warn">Demo: tamper with a block</button></form>
+<form class="inline" method="post" action="{{ url_for('demo') }}"><button class="grey">Restore demo data</button></form></div>
+{% for b in bc.chain %}<div class="card block {% if b.index == 0 %}genesis{% endif %}">
+<h2>Block {{ b.index }}{% if b.index == 0 %} (genesis){% endif %}</h2>
+<table><tr><th style="width:150px">Timestamp</th><td>{{ b.timestamp }}</td></tr>
+<tr><th>Nonce</th><td>{{ b.nonce }}</td></tr>
+<tr><th>Previous hash</th><td class="mono">{{ b.previous_hash }}</td></tr>
+<tr><th>Merkle root</th><td class="mono">{{ b.merkle_root }}</td></tr>
+<tr><th>Block hash</th><td class="mono">{{ b.hash }}</td></tr></table>
+{% if b.records %}<table style="margin-top:10px"><tr><th>VIN</th><th>Type</th><th>Issuer</th><th>Details</th></tr>
+{% for r in b.records %}<tr><td class="mono">{{ r.vin }}</td><td><span class="tag">{{ r.record_type }}</span></td><td>{{ bc.participants[r.issuer].name }}</td>
+<td>{% for k, v in r.data.items() %}{{ k|replace('_',' ') }}: {{ v }}; {% endfor %}</td></tr>{% endfor %}</table>{% endif %}
+</div>{% endfor %}
+{% endblock %}

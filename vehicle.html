@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Vehicle history lookup</h2>
+<form method="get"><div class="row"><div><label>VIN</label><input name="vin" value="{{ vin }}" placeholder="1HGCM82633A004352"></div>
+<div style="align-self:end"><button>Search</button></div></div></form>
+{% if vehicles %}<p class="muted">Vehicles on chain: {% for v in vehicles %}<a href="{{ url_for('vehicle', vin=v) }}">{{ v }}</a> {% endfor %}</p>{% endif %}</div>
+{% if vin %}<div class="card"><h2>History for <span class="mono">{{ vin }}</span></h2>
+{% if history %}<div class="timeline">{% for r in history %}
+<div class="event"><span class="tag">{{ r.record_type }}</span> <b>{{ r.issuer_name }}</b> <span class="muted">{{ r.timestamp }} | Block {{ r.block }}</span>
+<div>{% if r.data.odometer_km is defined %}Odometer: <b>{{ r.data.odometer_km }} km</b>. {% endif %}
+{% for k, v in r.data.items() if k != 'odometer_km' %}{{ k|replace('_',' ')|capitalize }}: {{ v }}. {% endfor %}</div>
+<div class="mono muted">Signature: {{ r.signature[:48] }}...</div></div>{% endfor %}</div>
+{% else %}<p class="muted">No confirmed records for this VIN.</p>{% endif %}</div>{% endif %}
+{% endblock %}
