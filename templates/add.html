@@ -16,3 +16,4 @@
 {% for r in pending %}<tr><td class="mono">{{ r.vin }}</td><td><span class="tag">{{ r.record_type }}</span></td><td>{{ bc.participants[r.issuer].name }}</td><td class="mono">{{ r.signature[:24] }}...</td></tr>{% endfor %}</table>
 <form method="post" action="{{ url_for('mine') }}"><p><button>Mine block</button></p></form>{% else %}<p class="muted">No pending records.</p>{% endif %}</div>
 {% endblock %}
+9888888888
