@@ -8,6 +8,7 @@
 <div><label>Odometer (km)</label><input name="odometer" value="{{ form.get('odometer', '') }}" placeholder="e.g. 52000"></div></div>
 <label>Description</label><input name="description" value="{{ form.get('description', '') }}" placeholder="e.g. Brake pads replaced">
 <div class="row"><div><label>Owner (registration)</label><input name="owner"></div><div><label>New owner (transfer)</label><input name="new_owner"></div></div>
+<label>Registration kind (for registrations)</label><select name="registration_kind"><option value="">(none)</option><option>NEW_BUY</option><option>OWNERSHIP_TRANSFER</option><option>LEASED</option></select>
 <div class="row"><div><label>Make</label><input name="make"></div><div><label>Model</label><input name="model"></div></div>
 <label>Year</label><input name="year">
 <p><button>Sign and submit record</button></p></form></div>
