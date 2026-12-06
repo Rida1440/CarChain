@@ -3,7 +3,6 @@
 {% if ok %}<span class="badge ok">VALID</span>{% else %}<span class="badge bad">TAMPERED</span>{% endif %}</h2>
 <form class="inline" method="post" action="{{ url_for('validate') }}"><button>Validate chain</button></form>
 <form class="inline" method="post" action="{{ url_for('tamper') }}"><button class="warn">Demo: tamper with a block</button></form>
-<form class="inline" method="post" action="{{ url_for('demo') }}"><button class="grey">Restore demo data</button></form></div>
 {% for b in bc.chain %}<div class="card block {% if b.index == 0 %}genesis{% endif %}">
 <h2>Block {{ b.index }}{% if b.index == 0 %} (genesis){% endif %}</h2>
 <table><tr><th style="width:150px">Timestamp</th><td>{{ b.timestamp }}</td></tr>
