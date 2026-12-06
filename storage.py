@@ -66,7 +66,7 @@ def load_demo_data(bc, wallets):
     ins = wallet_for(wallets, "INSURER")
     dealer = wallet_for(wallets, "DEALER")
     steps = [
-        (dmv, "REGISTRATION", {"owner": "Alex Morgan", "make": "Honda", "model": "Accord", "year": 2018, "odometer_km": 0}),
+        (dmv, "REGISTRATION", {"owner": "Alex Morgan", "make": "Honda", "model": "Accord", "year": 2018, "odometer_km": 0, "registration_kind": "NEW_BUY"}),
         (mech, "SERVICE", {"description": "Oil change and tire rotation", "odometer_km": 15200}),
         (mech, "ODOMETER", {"description": "Annual inspection", "odometer_km": 31050}),
     ]
