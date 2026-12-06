@@ -117,14 +117,5 @@ def demo():
     flash("Fresh chain created with demo vehicle 1HGCM82633A004352.", "ok")
     return redirect(url_for("dashboard"))
 
-
-@app.route("/reset", methods=["POST"])
-def reset():
-    global bc, wallets
-    bc, wallets = storage.fresh()
-    flash("Chain reset to the genesis block.", "ok")
-    return redirect(url_for("dashboard"))
-
-
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
