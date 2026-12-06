@@ -8,7 +8,6 @@
 <div class="card"><h2>Actions</h2>
 <form class="inline" method="post" action="{{ url_for('mine') }}"><button>Mine pending records into a block</button></form>
 <form class="inline" method="post" action="{{ url_for('demo') }}"><button class="grey">Load demo data</button></form>
-<form class="inline" method="post" action="{{ url_for('reset') }}"><button class="warn">Reset chain</button></form>
 <p class="muted">Proof of work difficulty: hash must start with {{ bc.difficulty }} zeros.</p></div>
 {% if not ok %}<div class="card"><h2>Integrity problems</h2>{% for p in problems %}<div class="flash error">{{ p }}</div>{% endfor %}</div>{% endif %}
 <div class="card"><h2>Registered participants</h2>
