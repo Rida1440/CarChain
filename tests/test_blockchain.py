@@ -140,7 +140,7 @@ def test_odometer_rollback_checked_against_pending_too(env):
     register(bc, keys)
     bc.add_record(rec(keys, "MECHANIC", "SERVICE", {"odometer_km": 50000}))
     with pytest.raises(ValidationError, match="rollback"):
-        bc.add_record(rec(keys, "DEALER", "ODOMETER", {"odometer_km": 100}))
+                bc.add_record(rec(keys, "MECHANIC", "ODOMETER", {"odometer_km": 100}))
 
 
 def test_negative_or_non_integer_odometer_rejected(env):
