@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <div class="card"><h2>Add a signed vehicle record</h2>
-<p class="muted">Pick who is issuing the record. The app signs it with that participant's private key (demo wallets). Only allowed record types are accepted for each role: DMV (registration, ownership transfer), Mechanic (service, odometer), Insurer (accident), Dealer (odometer, ownership transfer).</p>
+<p class="muted">Pick who is issuing the record. The app signs it with that participant's private key (demo wallets). Only allowed record types are accepted for each role: DMV (registration, ownership transfer), Mechanic (service, odometer), Insurer (accident), Dealer (new buy, ownership transfer, leased).</p>
 <form method="post">
 <div class="row"><div><label>Issuer</label><select name="issuer">{% for pub, w in wallets.items() %}<option value="{{ pub }}" {% if form.get("issuer") == pub %}selected{% endif %}>{{ w.name }} ({{ w.role }})</option>{% endfor %}</select></div>
 <div><label>Record type</label><select name="record_type">{% for t in types %}<option {% if form.get("record_type") == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div></div>
