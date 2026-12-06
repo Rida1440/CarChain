@@ -202,3 +202,8 @@ def test_persistence_round_trip(env):
     clone = Blockchain.from_dict(bc.to_dict())
     assert clone.is_valid()[0]
     assert [b.hash for b in clone.chain] == [b.hash for b in bc.chain]
+
+def test_registration_needs_valid_kind(env):
+    bc, keys = env
+    with pytest.raises(ValidationError, match="kind"):
+        bc.add_record(rec(keys, "DMV", "REGISTRATION", {"owner": "A", "registration_kind": "STOLEN"}))
