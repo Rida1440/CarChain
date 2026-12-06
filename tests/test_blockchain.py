@@ -29,7 +29,7 @@ def rec(keys, role, rtype, data, vin=VIN):
 
 
 def register(bc, keys):
-    bc.add_record(rec(keys, "DMV", "REGISTRATION", {"owner": "A", "odometer_km": 0}))
+    bc.add_record(rec(keys, "DMV", "REGISTRATION", {"owner": "A", "odometer_km": 0, "registration_kind": "NEW_BUY"}))
 
 
 # ---------- hashing and signatures ----------
