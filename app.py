@@ -39,7 +39,7 @@ def add_record():
                     pending=bc.pending, bc=bc, form=request.form,
                 )
             data["odometer_km"] = int(odo)
-        for field in ("description", "owner", "new_owner", "make", "model", "year"):
+            for field in ("description", "owner", "new_owner", "make", "model", "year", "registration_kind"):
             v = request.form.get(field, "").strip()
             if v:
                 data[field] = int(v) if field == "year" and v.isdigit() else v
