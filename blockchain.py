@@ -18,6 +18,7 @@ PERMISSIONS = {
     "INSURER": {"ACCIDENT"},
     "DEALER": {"NEW_BUY", "OWNERSHIP_TRANSFER", "LEASED"},
 }
+REGISTRATION_KINDS = ["NEW_BUY", "OWNERSHIP_TRANSFER", "LEASED"]
 RECORD_TYPES = ["REGISTRATION", "SERVICE", "ODOMETER", "ACCIDENT", "OWNERSHIP_TRANSFER", "NEW_BUY", "LEASED"]
 
 
@@ -146,6 +147,8 @@ class Blockchain:
         if rtype == "REGISTRATION":
             if st["registered"]:
                 raise ValidationError("This VIN is already registered.")
+            if rec["data"].get("registration_kind") not in REGISTRATION_KINDS:
+                raise ValidationError("Registration must state its kind: NEW_BUY, OWNERSHIP_TRANSFER or LEASED.")
         elif not st["registered"]:
             raise ValidationError("VIN must be registered by the DMV before other records.")
         odo = rec["data"].get("odometer_km")
