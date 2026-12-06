@@ -1,11 +1,11 @@
-"""CarChain web interface (Flask). Run:  python app.py  then open http://127.0.0.1:5000"""
+"""CarChain web interface (Flask). Run:  python app.py in command promt and then open http://127.0.0.1:5000 in browser"""
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 import storage
 from blockchain import PERMISSIONS, RECORD_TYPES, ValidationError, make_record
 
 app = Flask(__name__)
-app.secret_key = "carchain-demo-secret"  # demo only
+app.secret_key = "carchain-demo-secret"  # this is added for demo only
 
 bc, wallets = storage.load_or_create()
 
